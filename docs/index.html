@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Studio — 100% Offline PDF, OCR, Image & Print Desktop App</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111a2e;
+      --card-2: #17233b;
+      --border: #233252;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --brand: #e5322d;
+      --brand-hover: #c8231e;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #17233f 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; color: var(--text); }
+    .logo-img {
+      width: 38px; height: 38px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .top-link {
+      font-size: 0.88rem; font-weight: 600; color: var(--muted);
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card);
+    }
+    .top-link:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+    .lang-toggle { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+    .lang-toggle button {
+      border: 0; background: transparent; color: var(--muted); font-weight: 700;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    }
+    .lang-toggle button.active { background: var(--brand); color: #fff; }
+    .hero { text-align: center; padding: 48px 0 32px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12); color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3); font-size: 0.82rem; font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .hero p { max-width: 700px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .download-box {
+      max-width: 600px; margin: 0 auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .primary-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 17px 24px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), #d92622);
+      color: #fff; font-weight: 800; font-size: 1.1rem;
+      box-shadow: 0 10px 25px rgba(229, 50, 45, 0.32);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .primary-btn:hover { background: var(--brand-hover); transform: translateY(-1px); text-decoration: none; }
+    .download-meta { margin-top: 10px; font-size: 0.86rem; color: var(--muted); }
+    .alt-links { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 0.84rem; }
+    .alt-links a {
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; color: var(--text);
+    }
+    .alt-links a:hover { border-color: var(--accent); text-decoration: none; }
+
+    .section { margin-top: 60px; }
+    .section h2 { font-size: 1.6rem; margin-bottom: 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--muted); margin: 0 auto 26px; max-width: 620px; font-size: 0.96rem; }
+
+    /* 3 Visual Animated Demos */
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .demo-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .demo-stage {
+      position: relative; height: 210px; border-radius: 12px;
+      background: #080d1a; border: 1px solid #1e2d4a; overflow: hidden;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .demo-badge {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.3);
+      z-index: 3;
+    }
+    .demo-caption h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .demo-caption p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* Demo 1: PDF & KVKK Redaction animation */
+    .doc-mock {
+      position: relative; background: #0f172a; border: 1px solid #263554; border-radius: 10px;
+      padding: 11px 12px; font-size: 0.78rem; color: #cbd5e1;
+      display: flex; flex-direction: column; gap: 7px; overflow: hidden;
+    }
+    .doc-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pii-box {
+      position: relative; display: inline-block; padding: 1px 7px; border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem; background: rgba(251, 191, 36, 0.14); color: var(--amber);
+      overflow: hidden;
+    }
+    .pii-mask {
+      position: absolute; inset: 0; background: #020617; border: 1px solid #475569;
+      transform-origin: left center;
+      animation: redactSweep 5.5s ease-in-out infinite;
+    }
+    .pii-mask.d2 { animation-delay: 0.35s; }
+    .pii-mask.d3 { animation-delay: 0.7s; }
+    .scan-beam {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand), transparent);
+      box-shadow: 0 0 12px var(--brand);
+      animation: scanMove 5.5s ease-in-out infinite;
+      pointer-events: none; z-index: 2;
+    }
+    @keyframes scanMove {
+      0%, 8% { top: 8%; opacity: 0; }
+      15% { opacity: 1; }
+      48% { top: 88%; opacity: 1; }
+      55%, 100% { top: 88%; opacity: 0; }
+    }
+    @keyframes redactSweep {
+      0%, 18% { transform: scaleX(0); }
+      35%, 82% { transform: scaleX(1); }
+      94%, 100% { transform: scaleX(0); }
+    }
+
+    /* Demo 2: Interactive + Auto Before/After Image Enhancer */
+    .split-wrap {
+      position: relative; flex: 1; border-radius: 10px; overflow: hidden;
+      border: 1px solid #263554; background: #0f172a; margin-top: 8px;
+      user-select: none;
+    }
+    .split-layer {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 10px;
+    }
+    .split-before {
+      background: #131c31;
+      filter: blur(2.1px) contrast(0.8) saturate(0.75);
+    }
+    .split-after {
+      background: #0d1629;
+      clip-path: inset(0 0 0 50%);
+    }
+    .split-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: var(--accent); box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+      pointer-events: none; z-index: 3;
+    }
+    .split-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #082f49;
+      display: grid; place-items: center; font-weight: 900; font-size: 0.7rem;
+      pointer-events: none; z-index: 4; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    .split-label {
+      position: absolute; bottom: 6px; font-size: 0.68rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px; background: rgba(2, 6, 23, 0.8); z-index: 4;
+      pointer-events: none;
+    }
+    .split-label.left { left: 8px; color: var(--muted); }
+    .split-label.right { right: 8px; color: var(--accent); }
+    .split-range {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0;
+    }
+
+    /* Demo 3: Local MCP Agent Terminal */
+    .term-box {
+      background: #040711; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem; line-height: 1.5; flex: 1; margin-top: 8px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    }
+    .term-line { white-space: nowrap; overflow: hidden; opacity: 0; animation: termFade 7s infinite; }
+    .term-line.l1 { color: #94a3b8; animation-delay: 0s; }
+    .term-line.l2 { color: var(--accent); animation-delay: 0.9s; }
+    .term-line.l3 { color: var(--amber); animation-delay: 1.8s; }
+    .term-line.l4 { color: var(--green); animation-delay: 2.8s; }
+    @keyframes termFade {
+      0%, 8% { opacity: 0; transform: translateY(4px); }
+      16%, 86% { opacity: 1; transform: translateY(0); }
+      95%, 100% { opacity: 0; transform: translateY(-2px); }
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .card p, .card li { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .card ul, .card ol { margin: 8px 0 0; padding-left: 18px; }
+    .card li + li { margin-top: 6px; }
+    code {
+      background: #060b16; border: 1px solid var(--border);
+      padding: 2px 6px; border-radius: 6px; font-size: 0.84rem; color: #e2e8f0;
+    }
+    .cmd-row {
+      margin-top: 10px; display: flex; gap: 8px; align-items: center;
+      background: #060b16; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+    }
+    .cmd-row code { border: 0; padding: 0; background: transparent; flex: 1; overflow-x: auto; white-space: nowrap; }
+    .copy-btn {
+      border: 0; background: var(--card-2); color: var(--text); padding: 6px 10px;
+      border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 700;
+    }
+    .copy-btn:hover { background: var(--border); }
+    .footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="logo" href="#top" style="text-decoration:none">
+        <img class="logo-img" src="icon.png" alt="Document Studio" />
+        <span>Document Studio</span>
+      </a>
+      <div class="topbar-right">
+        <a class="top-link" href="https://github.com/Sthonem/document-studio-releases/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btn-tr" type="button" onclick="setLang('tr')">TR</button>
+          <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="top" class="hero">
+      <span class="pill" data-i18n="pill">100% Offline · Zero Cloud Uploads · 10 Languages</span>
+      <h1 data-i18n="headline">All Your PDF, OCR &amp; Document Tools. Private on Your Computer.</h1>
+      <p data-i18n="subhead">
+        Edit PDFs, merge, compress, sign, run offline OCR, redact personal data (KVKK/GDPR),
+        extract invoices &amp; bank transfers to Excel, enhance images, and connect local AI agents via MCP —
+        with zero subscriptions.
+      </p>
+
+      <div class="download-box">
+        <a id="primary-dl" class="primary-btn" href="https://github.com/Sthonem/document-studio-releases/releases/latest">
+          <span id="primary-dl-label">Download Latest Release</span>
+        </a>
+        <div id="primary-dl-meta" class="download-meta">Checking latest release...</div>
+        <div id="alt-links" class="alt-links">
+          <a href="https://github.com/Sthonem/document-studio-releases/releases/latest" data-i18n="allReleases">All Platforms &amp; SHA256SUMS.txt</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="demosTitle">See It in Action</h2>
+      <p class="section-sub" data-i18n="demosSub">Three signature workflows that run 100% locally on Windows, macOS, and Linux.</p>
+      <div class="demo-grid">
+        <!-- Demo 1: PDF & KVKK Redaction -->
+        <article class="demo-card">
+          <div class="demo-stage">
+            <span class="demo-badge" data-i18n="d1Badge">Offline · 0 KB uploaded</span>
+            <div class="doc-mock">
+              <div class="scan-beam"></div>
+              <div class="doc-line">
+                <span data-i18n="d1Row1">Tax / ID No:</span>
+                <span class="pii-box">11111111110<span class="pii-mask"></span></span>
+              </div>
+              <div class="doc-line">
+                <span>IBAN:</span>
+                <span class="pii-box">TR00 0000 0000 0000<span class="pii-mask d2"></span></span>
+              </div>
+              <div class="doc-line">
+                <span data-i18n="d1Row3">Email:</span>
+                <span class="pii-box">sample@example.com<span class="pii-mask d3"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-caption">
+            <h3 data-i18n="d1Title">PDF Editor &amp; Permanent PII Redaction</h3>
+            <p data-i18n="d1Desc">Automatically detects and permanently blacks out IDs, IBANs, and emails inside PDF text layers.</p>
+          </div>
+        </article>
+
+        <!-- Demo 2: Interactive Image Enhancer Split Preview -->
+        <article class="demo-card">
+          <div class="demo-stage">
+            <span class="demo-badge" data-i18n="d2Badge">Interactive · Drag slider</span>
+            <div class="split-wrap" id="split-wrap">
+              <div class="split-layer split-before">
+                <svg viewBox="0 0 260 110" width="100%" height="100%" aria-hidden="true">
+                  <rect x="10" y="12" width="240" height="86" rx="8" fill="#1e293b" stroke="#475569"/>
+                  <text x="24" y="42" fill="#e2e8f0" font-size="14" font-weight="700" font-family="sans-serif">INVOICE #2026-0418</text>
+                  <text x="24" y="64" fill="#94a3b8" font-size="11" font-family="monospace">NET: 1,450.00  VAT: 290.00</text>
+                  <rect x="24" y="76" width="140" height="8" rx="4" fill="#38bdf8" opacity="0.65"/>
+                </svg>
+              </div>
+              <div class="split-layer split-after" id="split-after">
+                <svg viewBox="0 0 260 110" width="100%" height="100%" aria-hidden="true">
+                  <rect x="10" y="12" width="240" height="86" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                  <text x="24" y="42" fill="#ffffff" font-size="14" font-weight="800" font-family="sans-serif">INVOICE #2026-0418</text>
+                  <text x="24" y="64" fill="#34d399" font-size="11" font-weight="700" font-family="monospace">NET: 1,450.00  VAT: 290.00</text>
+                  <rect x="24" y="76" width="140" height="8" rx="4" fill="#38bdf8"/>
+                </svg>
+              </div>
+              <div class="split-divider" id="split-divider"></div>
+              <div class="split-knob" id="split-knob">↔</div>
+              <span class="split-label left" data-i18n="d2Before">Original (1x)</span>
+              <span class="split-label right" data-i18n="d2After">Enhanced (2x–4x)</span>
+              <input id="split-range" class="split-range" type="range" min="12" max="88" value="50" aria-label="Before and after enhancer comparison" />
+            </div>
+          </div>
+          <div class="demo-caption">
+            <h3 data-i18n="d2Title">Image Enhancer (1x–4x &amp; Scan Clean)</h3>
+            <p data-i18n="d2Desc">Crisp typography sharpening, noise removal, contrast boost, and side-by-side preview.</p>
+          </div>
+        </article>
+
+        <!-- Demo 3: Local MCP Server Terminal -->
+        <article class="demo-card">
+          <div class="demo-stage">
+            <span class="demo-badge" data-i18n="d3Badge">20 Offline MCP Tools</span>
+            <div class="term-box" aria-label="MCP stdio tool preview">
+              <div class="term-line l1">$ ai-agent &rarr; mcp.call("document-studio")</div>
+              <div class="term-line l2">&gt; extract_invoices_to_excel(14_pdfs)</div>
+              <div class="term-line l3">&gt; enhance_images(scale="2x", sharpen="high")</div>
+              <div class="term-line l4">&#10003; Done locally in 0.7s (stdio · offline)</div>
+            </div>
+          </div>
+          <div class="demo-caption">
+            <h3 data-i18n="d3Title">Built-in Local AI Integration (MCP)</h3>
+            <p data-i18n="d3Desc">One-click config for Claude Code, Codex, Antigravity &amp; Cursor to drive 20 tools locally.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="featuresTitle">What's Included</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="f1Title">Full PDF Editor &amp; Forms</h3>
+          <p data-i18n="f1Desc">Edit text directly, merge, split, compress, repair broken PDFs, sign, watermark, and fill interactive forms.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2Title">Offline OCR &amp; Office Convert</h3>
+          <p data-i18n="f2Desc">Convert between PDF and Word, Excel, PowerPoint, PDF/A, Markdown, or images completely offline.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3Title">KVKK Redaction &amp; Finance</h3>
+          <p data-i18n="f3Desc">Permanently redact IDs, IBANs, and emails, or extract invoices &amp; bank transfers cleanly into Excel.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f4Title">Image Enhancer &amp; Local MCP</h3>
+          <p data-i18n="f4Desc">Sharpen &amp; upscale images 1x–4x, batch print, or connect Claude Code / Codex / Cursor via 20 offline MCP tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="installTitle">First-Launch Guide (Unsigned Community Builds)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Windows (.exe)</h3>
+          <ol>
+            <li data-i18n="winStep1">Double-click the downloaded Setup <code>.exe</code> file.</li>
+            <li data-i18n="winStep2">If Windows SmartScreen appears, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
+            <li data-i18n="winStep3">Installs per-user — no administrator password required.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>macOS 15 Sequoia / macOS 26 (.dmg)</h3>
+          <ol>
+            <li data-i18n="macStep1">Open the <code>.dmg</code> and drag <strong>Document Studio</strong> into <strong>Applications</strong>.</li>
+            <li data-i18n="macStep2">Try opening it once and click <strong>Done</strong> when macOS blocks it.</li>
+            <li data-i18n="macStep3">Open <strong>System Settings &rarr; Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> (or run Terminal below).</li>
+          </ol>
+          <div class="cmd-row">
+            <code id="mac-cmd">xattr -cr "/Applications/Document Studio.app"</code>
+            <button type="button" class="copy-btn" onclick="copyMacCmd()" data-i18n="copyBtn">Copy</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Linux (.AppImage / .deb)</h3>
+          <ol>
+            <li data-i18n="linStep1"><strong>AppImage:</strong> <code>chmod +x "Document Studio-*.AppImage" &amp;&amp; ./"Document Studio-"*.AppImage</code></li>
+            <li data-i18n="linStep2"><strong>Ubuntu / Debian (.deb):</strong> <code>sudo apt install ./"document-studio_"*.deb</code></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Copyright &copy; 2026 Sthonem &middot;
+        <a href="https://github.com/Sthonem/document-studio-releases/releases" data-i18n="releaseNotesLink">GitHub Releases &amp; SHA256 Checksums</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const RELEASES_API = 'https://api.github.com/repos/Sthonem/document-studio-releases/releases/latest';
+    const RELEASES_PAGE = 'https://github.com/Sthonem/document-studio-releases/releases/latest';
+
+    const I18N = {
+      en: {
+        navReleases: 'Releases',
+        pill: '100% Offline · Zero Cloud Uploads · 10 Languages',
+        headline: 'All Your PDF, OCR &amp; Document Tools. Private on Your Computer.',
+        subhead: 'Edit PDFs, merge, compress, sign, run offline OCR, redact personal data (KVKK/GDPR), extract invoices &amp; bank transfers to Excel, enhance images, and connect local AI agents via MCP — with zero subscriptions.',
+        allReleases: 'All Platforms &amp; SHA256SUMS.txt',
+        demosTitle: 'See It in Action',
+        demosSub: 'Three signature workflows that run 100% locally on Windows, macOS, and Linux.',
+        d1Badge: 'Offline · 0 KB uploaded',
+        d1Row1: 'Tax / ID No:',
+        d1Row3: 'Email:',
+        d1Title: 'PDF Editor &amp; Permanent PII Redaction',
+        d1Desc: 'Automatically detects and permanently blacks out IDs, IBANs, and emails inside PDF text layers.',
+        d2Badge: 'Interactive · Drag slider',
+        d2Before: 'Original (1x)',
+        d2After: 'Enhanced (2x–4x)',
+        d2Title: 'Image Enhancer (1x–4x &amp; Scan Clean)',
+        d2Desc: 'Crisp typography sharpening, noise removal, contrast boost, and side-by-side preview.',
+        d3Badge: '20 Offline MCP Tools',
+        d3Title: 'Built-in Local AI Integration (MCP)',
+        d3Desc: 'One-click config for Claude Code, Codex, Antigravity &amp; Cursor to drive 20 tools locally.',
+        featuresTitle: "What's Included",
+        f1Title: 'Full PDF Editor &amp; Forms',
+        f1Desc: 'Edit text directly, merge, split, compress, repair broken PDFs, sign, watermark, and fill interactive forms.',
+        f2Title: 'Offline OCR &amp; Office Convert',
+        f2Desc: 'Convert between PDF and Word, Excel, PowerPoint, PDF/A, Markdown, or images completely offline.',
+        f3Title: 'KVKK Redaction &amp; Finance',
+        f3Desc: 'Permanently redact IDs, IBANs, and emails, or extract invoices &amp; bank transfers cleanly into Excel.',
+        f4Title: 'Image Enhancer &amp; Local MCP',
+        f4Desc: 'Sharpen &amp; upscale images 1x–4x, batch print, or connect Claude Code / Codex / Cursor via 20 offline MCP tools.',
+        installTitle: 'First-Launch Guide (Unsigned Community Builds)',
+        winStep1: 'Double-click the downloaded Setup <code>.exe</code> file.',
+        winStep2: 'If Windows SmartScreen appears, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.',
+        winStep3: 'Installs per-user — no administrator password required.',
+        macStep1: 'Open the <code>.dmg</code> and drag <strong>Document Studio</strong> into <strong>Applications</strong>.',
+        macStep2: 'Try opening it once and click <strong>Done</strong> when macOS blocks it.',
+        macStep3: 'Open <strong>System Settings &rarr; Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> (or run Terminal below).',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied',
+        linStep1: '<strong>AppImage:</strong> <code>chmod +x "Document Studio-*.AppImage" &amp;&amp; ./"Document Studio-"*.AppImage</code>',
+        linStep2: '<strong>Ubuntu / Debian (.deb):</strong> <code>sudo apt install ./"document-studio_"*.deb</code>',
+        releaseNotesLink: 'GitHub Releases &amp; SHA256 Checksums',
+        dlWin: 'Download for Windows (.exe)',
+        dlMac: 'Download for macOS Apple Silicon (.dmg)',
+        dlLin: 'Download for Linux (.AppImage)',
+        dlDefault: 'Download Latest Release',
+      },
+      tr: {
+        navReleases: 'Sürümler',
+        pill: '%100 Çevrimdışı · Buluta Yükleme Yok · 10 Dil',
+        headline: 'Tüm PDF, OCR ve Belge Araçlarınız. Tamamen Bilgisayarınızda.',
+        subhead: 'PDF düzenleyin, birleştirin, sıkıştırın, imzalayın, çevrimdışı OCR ve kalıcı KVKK karartma yapın, fatura ve dekontları Excel’e aktarın, görselleri netleştirin ve yerel AI ajanlarına (MCP) bağlayın — aboneliksiz ve %100 yerel.',
+        allReleases: 'Tüm Platformlar &amp; SHA256SUMS.txt',
+        demosTitle: 'Canlı Önizlemeler',
+        demosSub: 'Windows, macOS ve Linux üzerinde %100 yerel çalışan 3 öne çıkan yetenek.',
+        d1Badge: 'Çevrimdışı · 0 KB yüklendi',
+        d1Row1: 'T.C. / Vergi No:',
+        d1Row3: 'E-posta:',
+        d1Title: 'PDF Düzenleyici &amp; Kalıcı KVKK Karartma',
+        d1Desc: 'T.C. Kimlik, IBAN ve e-posta verilerini PDF katmanından geri döndürülemez biçimde siler ve karartır.',
+        d2Badge: 'Etkileşimli · Çubuğu kaydırın',
+        d2Before: 'Orijinal (1x)',
+        d2After: 'Netleştirilmiş (2x–4x)',
+        d2Title: 'Görsel Kalite Artırıcı (1x–4x)',
+        d2Desc: 'Bulanık yazıları ve taramaları netleştirir, gürültüyü temizler ve öncesi/sonrası karşılaştırır.',
+        d3Badge: '20 Çevrimdışı MCP Aracı',
+        d3Title: 'Yerel AI Ajan Entegrasyonu (MCP)',
+        d3Desc: 'Claude Code, Codex, Antigravity ve Cursor uygulamaları belgelerinizi doğrudan cihazınızda işler.',
+        featuresTitle: 'Neler Yapabilirsiniz?',
+        f1Title: 'Tam PDF Düzenleyici &amp; Formlar',
+        f1Desc: 'Metinleri doğrudan düzenleyin, PDF birleştirin, bölün, sıkıştırın, onarın, imzalayın ve filigran ekleyin.',
+        f2Title: 'Çevrimdışı OCR &amp; Office Dönüştürme',
+        f2Desc: 'Taranmış belgeleri okunabilir PDF yapın; Word, Excel, PowerPoint, PDF/A ve Markdown arasında dönüştürün.',
+        f3Title: 'KVKK Sansür &amp; Finans Otomasyonu',
+        f3Desc: 'T.C. No, IBAN, e-posta gibi verileri kalıcı karartın; fatura ve havale/EFT dekontlarını Excel’e aktarın.',
+        f4Title: 'Görsel Netleştirici &amp; Yerel MCP',
+        f4Desc: 'Görselleri 1x–4x iyileştirin, toplu yazdırın veya Claude Code / Codex / Antigravity / Cursor’a 20 araçlı MCP bağlayın.',
+        installTitle: 'İlk Açılış Rehberi (Bağımsız / İmzasız Sürüm)',
+        winStep1: 'İndirdiğiniz Setup <code>.exe</code> dosyasına çift tıklayın.',
+        winStep2: 'Windows SmartScreen uyarısı çıkarsa <strong>Ek bilgi</strong> &rarr; <strong>Yine de çalıştır</strong> seçin.',
+        winStep3: 'Kullanıcı bazlı kurulur — yönetici şifresi gerektirmez.',
+        macStep1: '<code>.dmg</code> dosyasını açıp <strong>Document Studio</strong> simgesini <strong>Uygulamalar</strong> klasörüne sürükleyin.',
+        macStep2: 'İlk açılışta uyarı çıkarsa <strong>Bitti</strong> deyin (macOS 15+ sürümlerde sağ tık &rarr; Aç kaldırılmıştır).',
+        macStep3: '<strong>Sistem Ayarları &rarr; Gizlilik ve Güvenlik</strong> bölümünden en altta <strong>Yine de Aç</strong> butonuna basın veya Terminal’de şu komutu çalıştırın:',
+        copyBtn: 'Kopyala',
+        copiedBtn: 'Kopyalandı',
+        linStep1: '<strong>AppImage:</strong> <code>chmod +x "Document Studio-*.AppImage" &amp;&amp; ./"Document Studio-"*.AppImage</code>',
+        linStep2: '<strong>Ubuntu / Debian (.deb):</strong> <code>sudo apt install ./"document-studio_"*.deb</code>',
+        releaseNotesLink: 'GitHub Sürümleri &amp; SHA256 Doğrulama',
+        dlWin: 'Windows için İndir (.exe)',
+        dlMac: 'macOS Apple Silicon için İndir (.dmg)',
+        dlLin: 'Linux için İndir (.AppImage)',
+        dlDefault: 'Son Sürümü İndir',
+      }
+    };
+
+    let currentLang = (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+    let cachedRelease = null;
+
+    function detectOs() {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+      if (plat.includes('mac') || ua.includes('mac os')) return 'mac';
+      if (plat.includes('win') || ua.includes('windows')) return 'win';
+      if (plat.includes('linux') || ua.includes('linux')) return 'lin';
+      return 'other';
+    }
+
+    function formatMb(bytes) {
+      return bytes ? (bytes / (1024 * 1024)).toFixed(1) + ' MB' : '';
+    }
+
+    function pickAsset(assets, matcher) {
+      return (assets || []).find((a) => matcher(a.name.toLowerCase()));
+    }
+
+    function renderDownloads() {
+      const dict = I18N[currentLang];
+      const osKind = detectOs();
+      const btn = document.getElementById('primary-dl');
+      const lbl = document.getElementById('primary-dl-label');
+      const meta = document.getElementById('primary-dl-meta');
+      const alts = document.getElementById('alt-links');
+
+      const assets = (cachedRelease && cachedRelease.assets) || [];
+      const tag = (cachedRelease && cachedRelease.tag_name) || 'v1.0.0';
+
+      const winAsset = pickAsset(assets, (n) => n.endsWith('.exe'));
+      const macDmg = pickAsset(assets, (n) => n.endsWith('.dmg'));
+      const macZip = pickAsset(assets, (n) => n.endsWith('-mac.zip'));
+      const linApp = pickAsset(assets, (n) => n.endsWith('.appimage'));
+      const linDeb = pickAsset(assets, (n) => n.endsWith('.deb'));
+      const shaTxt = pickAsset(assets, (n) => n === 'sha256sums.txt');
+
+      let chosen = null;
+      let labelText = dict.dlDefault;
+      if (osKind === 'win') { chosen = winAsset; labelText = dict.dlWin; }
+      else if (osKind === 'mac') { chosen = macDmg || macZip; labelText = dict.dlMac; }
+      else if (osKind === 'lin') { chosen = linApp || linDeb; labelText = dict.dlLin; }
+
+      lbl.textContent = labelText;
+      btn.href = (chosen && chosen.browser_download_url) || (cachedRelease && cachedRelease.html_url) || RELEASES_PAGE;
+      meta.innerHTML = chosen
+        ? `${tag} · ${chosen.name} (${formatMb(chosen.size)})`
+        : `${tag} · ${dict.allReleases}`;
+
+      const links = [];
+      if (winAsset && chosen !== winAsset) links.push(`<a href="${winAsset.browser_download_url}">Windows (.exe · ${formatMb(winAsset.size)})</a>`);
+      if (macDmg && chosen !== macDmg) links.push(`<a href="${macDmg.browser_download_url}">macOS (.dmg · ${formatMb(macDmg.size)})</a>`);
+      if (macZip) links.push(`<a href="${macZip.browser_download_url}">macOS (.zip · ${formatMb(macZip.size)})</a>`);
+      if (linApp && chosen !== linApp) links.push(`<a href="${linApp.browser_download_url}">Linux (.AppImage · ${formatMb(linApp.size)})</a>`);
+      if (linDeb) links.push(`<a href="${linDeb.browser_download_url}">Linux (.deb · ${formatMb(linDeb.size)})</a>`);
+      if (shaTxt) links.push(`<a href="${shaTxt.browser_download_url}">SHA256SUMS.txt</a>`);
+      links.push(`<a href="${RELEASES_PAGE}">${dict.allReleases}</a>`);
+      alts.innerHTML = links.join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang === 'tr' ? 'tr' : 'en';
+      document.documentElement.lang = currentLang;
+      document.getElementById('btn-tr').classList.toggle('active', currentLang === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key && dict[key]) el.innerHTML = dict[key];
+      });
+      renderDownloads();
+    }
+
+    function copyMacCmd() {
+      const cmd = document.getElementById('mac-cmd').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(cmd).then(() => {
+          const btn = document.querySelector('.copy-btn');
+          btn.textContent = I18N[currentLang].copiedBtn;
+          setTimeout(() => { btn.textContent = I18N[currentLang].copyBtn; }, 1600);
+        });
+      }
+    }
+
+    // Interactive + gentle auto-sweep before/after slider for Image Enhancer preview
+    (function initSplitDemo() {
+      const range = document.getElementById('split-range');
+      const after = document.getElementById('split-after');
+      const divider = document.getElementById('split-divider');
+      const knob = document.getElementById('split-knob');
+      if (!range || !after || !divider || !knob) return;
+
+      let userInteracted = false;
+      function applySplit(pct) {
+        after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        divider.style.left = pct + '%';
+        knob.style.left = pct + '%';
+      }
+
+      range.addEventListener('input', () => {
+        userInteracted = true;
+        applySplit(Number(range.value));
+      });
+
+      let start = null;
+      function tick(ts) {
+        if (userInteracted) return;
+        if (!start) start = ts;
+        const pct = Math.round(50 + 30 * Math.sin((ts - start) / 1400));
+        range.value = String(pct);
+        applySplit(pct);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    setLang(currentLang);
+    fetch(RELEASES_API)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.tag_name) {
+          cachedRelease = data;
+          renderDownloads();
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
