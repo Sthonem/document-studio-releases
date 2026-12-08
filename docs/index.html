@@ -197,8 +197,8 @@
     /* Demo 3: Local MCP Agent Terminal */
     .term-box {
       background: #040711; border: 1px solid #1e293b; border-radius: 10px;
-      padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.73rem; line-height: 1.5; flex: 1; margin-top: 8px; overflow: hidden;
+      padding: 10px 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem; line-height: 1.5; flex: 1; margin-top: 8px; overflow: hidden;
       display: flex; flex-direction: column; justify-content: center; gap: 4px;
     }
     .term-line { white-space: nowrap; overflow: hidden; opacity: 0; animation: termFade 7s infinite; }
@@ -228,19 +228,19 @@
     .ext-doc { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
     .ext-xls { background: rgba(52, 211, 153, 0.16); color: var(--green); }
     .ext-img { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
-    .tray-action-row { display: flex; align-items: center; gap: 8px; }
+    .tray-action-row { display: flex; align-items: center; gap: 6px; }
     .tray-merge-btn {
       border: 1px solid rgba(229, 50, 45, 0.55); background: rgba(229, 50, 45, 0.2);
-      color: #fecaca; font-size: 0.75rem; font-weight: 800; padding: 5px 11px;
-      border-radius: 8px; cursor: pointer; white-space: nowrap;
+      color: #fecaca; font-size: 0.72rem; font-weight: 800; padding: 5px 10px;
+      border-radius: 8px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
       transition: background 0.15s ease, transform 0.15s ease;
     }
     .tray-merge-btn:hover { background: rgba(229, 50, 45, 0.36); transform: translateY(-1px); }
-    .tray-arrow { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+    .tray-arrow { color: var(--muted); font-size: 0.82rem; font-weight: 700; flex-shrink: 0; }
     .tray-out {
-      position: relative; flex: 1; background: #0f172a; border: 1px solid #263554;
-      border-radius: 8px; padding: 6px 10px; font-size: 0.74rem; font-weight: 700;
-      color: #cbd5e1; overflow: hidden; display: flex; justify-content: space-between; align-items: center;
+      position: relative; flex: 1; min-width: 0; background: #0f172a; border: 1px solid #263554;
+      border-radius: 8px; padding: 6px 9px; font-size: 0.72rem; font-weight: 700;
+      color: #cbd5e1; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
     .tray-out.done { border-color: rgba(52, 211, 153, 0.55); color: #ecfdf5; }
     .tray-prog {
@@ -248,8 +248,8 @@
       transition: width 0.55s ease; pointer-events: none;
     }
     .tray-out.done .tray-prog { width: 100%; }
-    .tray-out span { position: relative; z-index: 1; }
-    .tray-check { color: var(--green); font-weight: 800; }
+    .tray-out span { position: relative; z-index: 1; white-space: nowrap; }
+    .tray-check { color: var(--green); font-weight: 800; flex-shrink: 0; }
 
     /* Demo 5: Interactive OCR & Office/Markdown Convert */
     .ocr-stage { display: flex; flex-direction: column; gap: 8px; flex: 1; margin-top: 8px; min-height: 0; }
@@ -498,10 +498,10 @@
           <div class="demo-stage">
             <span class="demo-badge" data-i18n="d3Badge">18 Offline MCP Tools</span>
             <div class="term-box" aria-label="MCP stdio tool preview">
-              <div class="term-line l1">$ ai-agent &rarr; mcp.call("document-studio")</div>
-              <div class="term-line l2">&gt; scan_pdf_pii("contract.pdf", redact=true)</div>
-              <div class="term-line l3">&gt; enhance_images(scale="2x", sharpen="high")</div>
-              <div class="term-line l4">&#10003; Done locally in 0.7s (stdio · offline)</div>
+              <div class="term-line l1">$ mcp.call("document-studio")</div>
+              <div class="term-line l2">&gt; scan_pdf_pii("contract.pdf")</div>
+              <div class="term-line l3">&gt; enhance_images("scan.png", scale=2)</div>
+              <div class="term-line l4">&#10003; Done locally in 0.7s (offline)</div>
             </div>
           </div>
           <div class="demo-caption">
@@ -525,7 +525,7 @@
                 <span class="tray-arrow">&rarr;</span>
                 <div id="demo-merge-out" class="tray-out done">
                   <div class="tray-prog"></div>
-                  <span>Combined_Pack.pdf</span>
+                  <span>Combined.pdf</span>
                   <span id="demo-merge-stat" class="tray-check">7p &#10003;</span>
                 </div>
               </div>
